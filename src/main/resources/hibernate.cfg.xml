@@ -1,0 +1,32 @@
+<hibernate-configuration>
+    <session-factory>
+        <!-- JDBC -->
+        <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
+        <property name="hibernate.connection.url">jdbc:postgresql://localhost:5432/FinalStudent</property>
+        <property name="hibernate.connection.username">username</property>
+        <property name="hibernate.connection.password">password</property>
+
+        <!-- Диалект -->
+        <property name="hibernate.dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+
+        <!-- Создание таблиц -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!--        &lt;!&ndash; Логи SQL &ndash;&gt;-->
+        <!--        <property name="hibernate.show_sql">true</property>-->
+        <!--        <property name="hibernate.format_sql">true</property>-->
+
+        <!-- Чтобы Hibernate не выводил SQL в консоль -->
+        <property name="hibernate.show_sql">false</property>
+        <property name="hibernate.format_sql">false</property>
+
+        <!-- Чтобы убрать INFO/WARN логи Hibernate -->
+        <property name="hibernate.use_sql_comments">false</property>
+
+        <!-- Entity -->
+        <mapping class="org.example.Course"/>
+        <mapping class="org.example.Student"/>
+        <mapping class="org.example.Subject"/>
+        <mapping class="org.example.StudentSubject"/>
+    </session-factory>
+</hibernate-configuration>
